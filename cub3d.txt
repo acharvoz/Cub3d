@@ -1,0 +1,180 @@
+TODO LIST
+
+Parser le fichier .cub ->
+
+-ranger les infos																DONE
+-verifier les infos																DONE
+-verifier la map																DONE
+-check si on a tous les characteres necessaires dans la map ou en trop			DONE
+-checker les trucs triky amyplant
+
+MAP ->
+
+-Verifier les borders ou les trous dans la map									DONE
+-Verifier le nbr de players														DONE
+-verifier si la premiere et derniere ligne ont la bonne taille
+-
+-Tout remplacer par des 1 dans la copie et garder le sens du player				DONE
+
+
+Ouvrir la fenetre et gerer les inputs ->
+
+-ouverture de la fenetre														DONE
+-fermeture de la fenetre quand croix ou echap									DONE
+-deplacement
+-deplacement uniquement camera
+-
+
+Gerer l'affichage->
+
+-Imprimer une image grace aux pixels
+-imprimer la carte de la map(minimap pour faire les tests du raytracing)
+-imprimer la carte en "3D"
+-le player doit commencer en face de la bonne direction
+-
+-
+
+Gerer les initialisations et les exits->
+
+-mlx init																		DONE
+-struct init																	DONE
+-close event																	DONE
+-free
+-destruct images
+
+
+verifier si je met "deux" maps a part ca lance ou pas
+si premiere ou derniere ligne pas assez grande alors crash			-peut etre inutile
+
+
+Trucs a faire
+
+verifier qu il y a bien une texture apres le NO/SO/WE/EA
+ : La map est avant un autre élément
+ : Il n’y a pas de map
+ : Deux fois la même chose (deux R, deux NO..)
+ : Résolution avec des int plus grands que int max
+ : Résolution avec une virgule ou un autre caractère dedans
+ : Résolution avec 3 chiffres, ou un seul, ou un 0
+ : F ou C avec un chiffre qui manque, ou un chiffre en trop
+ : F ou C avec une virgule en moins ou une virgule en trop
+ : Un identifiant mauvais genre (X au lieu de R, ou E au lieu de EA)
+ : Le .cub est un directory
+
+
+
+
+changer la taille des square pour voir les lignes entre
+
+
+Ma position doit etre centre du carre et la colision les pixels affiches
+
+supplement quand ca se lance pouvoir bouger avec une autre touche que avancer
+
+map_cpy est faite de X pas de 0
+
+
+
+
+raycasting :
+
+se fait avec des vecteurs
+
+pos 	-> position du joueur
+dir 	-> direction du rayon
+plane	-> trait perpendiculaire au player (en face a l'horizontale) c'est le plan de la camera (largeur du fov)
+
+Si le vecteur dir et plane sont egaux alors fov de 90degres
+
+Si le vecteur dir est plus grand que plane alors fov plus petit
+
+Si le vecteur dir est plus petit que plane alors fov plus grand
+
+
+
+le fov est indexe sur le point de focus (point de contact du vecteur dir) ->plus c'est loin plus je vois large
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+depuis mon joueur, le rayon le plus a gauche = player_angle - fov/2
+plus a droite = player_angle + fov/2
+centre = player_angle;
+
+formule generale : angle_du_rayon = player_angle - (FOV/2) + (i * FOV/WINDOW_WIDTH)
+
+FOV utilise degres -> pi (90 degres = angle droit)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Étape 1 : Initialisation du rayon
+
+Calculer ray_dir_x = cos(ray_angle) et ray_dir_y = sin(ray_angle)
+Initialiser map_x et map_y avec la position du joueur dans la grille (pas en pixels)
+Calculer delta_x et delta_y : distance que parcourt le rayon pour traverser une case entière
+
+Étape 2 : Calculer les pas et distances initiales
+
+Déterminer step_x et step_y : -1 ou +1 selon la direction du rayon
+Calculer side_x et side_y : distance du joueur jusqu'aux prochaines intersections de grille
+
+Étape 3 : Boucle DDA principale
+
+Tant que pas de mur touché :
+
+Comparer side_x et side_y
+Si side_x < side_y : avancer en X, sinon avancer en Y
+Mettre à jour la position dans la grille (map_x ou map_y)
+Mettre à jour la distance jusqu'à la prochaine intersection
+Vérifier si la case courante est un mur
+
+
+
+Étape 4 : Calculer la distance finale
+
+Une fois le mur touché, calculer wall_distance
+Déterminer quel côté du mur a été touché (hit_side)
+Corriger l'effet fisheye si nécessaire
+
+Indices pratiques
+
+delta_x = abs(1.0 / ray_dir_x) (attention à la division par zéro)
+Les positions du joueur sont en pixels, les positions de grille en cases
+hit_side : 0 pour murs Nord/Sud, 1 pour murs Est/Ouest

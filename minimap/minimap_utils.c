@@ -1,0 +1,92 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   minimap_utils.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/16 03:06:50 by acharvoz          #+#    #+#             */
+/*   Updated: 2025/08/25 21:34:29 by acharvoz         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../cub3d.h"
+
+//px et py sont la position dans le carre pour le grand pixel
+
+void	draw_square(t_cub *cub, int x, int y, int color)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (i < TILE_SIZE)
+	{
+		j = 0;
+		while (j < TILE_SIZE)
+		{
+			put_pixel_to_image(cub, x + j, y + i, color);
+			j++;
+		}
+		i++;
+	}
+}
+
+void	draw_square_player(t_cub *cub, int color)
+{
+	int	i;
+	int	j;
+	int	start_x;
+	int	start_y;
+
+	start_x = cub->player_x - PLAYER_SIZE_MINIMAP / 2;
+	start_y = cub->player_y - PLAYER_SIZE_MINIMAP / 2;
+	i = 0;
+	while (i < PLAYER_SIZE_MINIMAP)
+	{
+		j = 0;
+		while (j < PLAYER_SIZE_MINIMAP)
+		{
+			put_pixel_to_image(cub, start_x + j, start_y + i, color);
+			j++;
+		}
+		i++;
+	}
+}
+
+void	draw_map_tiles(t_cub *cub)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (i < cub->map_height)
+	{
+		j = 0;
+		while (j < cub->map_width)
+		{
+			if (cub->map_cpy[i][j] == '1')
+				draw_square(cub, j * TILE_SIZE, i * TILE_SIZE, 0x000000);
+			else if (cub->map_cpy[i][j] == '0')
+				draw_square(cub, j * TILE_SIZE, i * TILE_SIZE, 0xFFFFFF);
+			j++;
+		}
+		i++;
+	}
+}
+
+void	draw_player_on_minimap(t_cub *cub)
+{
+	draw_square_player(cub, 0xFF0000);
+}
+
+void	render_minimap(t_cub *cub)
+{
+	clear_minimap_image(cub);
+	draw_map_tiles(cub);
+	draw_player_on_minimap(cub);
+	// if (D2MODE)
+	// 	draw_ray(cub);
+	player_movements(cub);
+	mlx_put_image_to_window(cub->mlx_ptr, cub->win_ptr, cub->minimap_img, 0, 0);
+}
