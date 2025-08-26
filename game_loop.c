@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 03:06:20 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/25 21:02:41 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/08/26 20:29:45 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,13 @@
 
 int	game_loop(t_cub *cub)
 {
+	player_movements(cub);
 	render_minimap(cub);
+	draw_grid(cub);
+	// draw_dda_ray(cub);
+	// printf("player_angle = %f\n", cub->player_angle);
+	// printf("player_x = %d\n", cub->player_x);
+	ray_maths(cub);
 	return (0);
 }
 
@@ -72,6 +78,35 @@ int	player_movements(t_cub *cub)
 	if (cub->rotate_left)
 		rotate_left(cub);
 	return (0);
+}
+
+void	draw_grid(t_cub *cub)
+{
+	int	x;
+	int	y;
+
+	y = 0;
+	while (y <= cub->map_height * TILE_SIZE)
+	{
+		x = 0;
+		while (x <= cub->map_width * TILE_SIZE)
+		{
+			mlx_pixel_put(cub->mlx_ptr, cub->win_ptr, x, y, 0xFFFFFF);
+			x++;
+		}
+		y += TILE_SIZE;
+	}
+	x = 0;
+	while (x <= cub->map_width * TILE_SIZE)
+	{
+		y = 0;
+		while (y <= cub->map_height * TILE_SIZE)
+		{
+			mlx_pixel_put(cub->mlx_ptr, cub->win_ptr, x, y, 0xFFFFFF);
+			y++;
+		}
+		x += TILE_SIZE;
+	}
 }
 
 /*

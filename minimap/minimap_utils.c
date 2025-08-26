@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/16 03:06:50 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/25 21:34:29 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/08/25 22:48:36 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,28 +65,31 @@ void	draw_map_tiles(t_cub *cub)
 		j = 0;
 		while (j < cub->map_width)
 		{
-			if (cub->map_cpy[i][j] == '1')
+			if (cub->map[i][j] == '1')
+				draw_square(cub, j * TILE_SIZE, i * TILE_SIZE, 0xff8000);
+			else if (cub->map[i][j] == '0' || cub->map[i][j] == ' '
+					|| is_player(cub->map[i][j]))
 				draw_square(cub, j * TILE_SIZE, i * TILE_SIZE, 0x000000);
-			else if (cub->map_cpy[i][j] == '0')
-				draw_square(cub, j * TILE_SIZE, i * TILE_SIZE, 0xFFFFFF);
 			j++;
 		}
 		i++;
 	}
 }
 
-void	draw_player_on_minimap(t_cub *cub)
-{
-	draw_square_player(cub, 0xFF0000);
-}
+//plus y'a de player_mouvements plus je me deplace vite
 
 void	render_minimap(t_cub *cub)
 {
 	clear_minimap_image(cub);
 	draw_map_tiles(cub);
-	draw_player_on_minimap(cub);
+	draw_square_player(cub, 0xFF0000);
 	// if (D2MODE)
 	// 	draw_ray(cub);
+	player_movements(cub);
+	player_movements(cub);
+	player_movements(cub);
+	player_movements(cub);
+	player_movements(cub);
 	player_movements(cub);
 	mlx_put_image_to_window(cub->mlx_ptr, cub->win_ptr, cub->minimap_img, 0, 0);
 }

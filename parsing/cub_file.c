@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 22:22:54 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/25 21:33:26 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/08/25 21:51:47 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,11 +44,12 @@ char	**get_file(char *filename, t_cub *cub)
 
 void	free_old_map(t_cub *cub)
 {
-	char **old_map;
 	int i;
+	char **old_map;
 
 	old_map = cub->map;
-	cub->map = map_only_copy(cub->map, cub->map_start_index);
+	cub->map_cpy = map_only_copy(cub->map, cub->map_start_index);
+	cub->map = cub->map_cpy;
 	i = 0;
 	while (old_map[i])
 	{

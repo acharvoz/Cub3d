@@ -6,28 +6,29 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 00:42:31 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/25 21:33:41 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/08/25 22:13:29 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
-//regarder pour changer l'ordre et economiser des free/leaks
+//map et map_cpy sont deux tableau avec ma veritable carte
 
 int	parsing_start(int argc, char **argv, t_cub *cub)
 {
 	if (argc != 2)
 		error_exit("Error\n : wrong number of arguments\n");
 	get_file(argv[1], cub);
-	cub->map_cpy = map_only_copy(cub->map, cub->map_start_index);
-	cub->map = cub->map_cpy;
+	free_old_map(cub);
 	parse_map(cub);
 	cub->map_height = get_map_height(cub);
 	find_max_len(cub);
 	create_map_copy(cub);
+	fill_copy(cub);//avec des X
+	realloc_lines(cub, cub->map);
+	level_all_lines(cub, cub->map);
 	cub->player_x = cub->player_x * TILE_SIZE + TILE_SIZE / 2;
 	cub->player_y = cub->player_y * TILE_SIZE + TILE_SIZE / 2;
-	free_old_map(cub);
 	return (0);
 }
 
@@ -95,7 +96,7 @@ int	parse_map(t_cub *cub)
 	return (0);
 }
 
-//remplie la copy de 1 (totalement)
+//remplie la copy de X (totalement) peut etre ici origine soucis x y
 
 void	fill_copy(t_cub *cub)
 {
@@ -116,7 +117,7 @@ void	fill_copy(t_cub *cub)
 					cub->player_y = i;
 					cub->player_x = j;
 				}
-				cub->map_cpy[i][j] = '1';
+				cub->map_cpy[i][j] = 'X';
 			}
 		}
 	}
@@ -143,29 +144,29 @@ void	find_max_len(t_cub	*cub)
 
 //met toutes les lignes a la meme taille
 
-void	level_all_lines(t_cub	*cub)
+void	level_all_lines(t_cub	*cub, char	**map)
 {
 	int	i;
 	int	j;
 	int	len;
 
 	i = -1;
-	while (cub->map_cpy[++i])
+	while (map[++i])
 	{
-		len = ft_strlen(cub->map_cpy[i]);
+		len = ft_strlen(map[i]);
 		j = len;
 		while (j < cub->map_width)
 		{
-			cub->map_cpy[i][j] = '1';
+			map[i][j] = '1';
 			j++;
 		}
-		cub->map_cpy[i][cub->map_width] = '\0';
+		map[i][cub->map_width] = '\0';
 	}
 }
 
 //alloue et ajoute des 1 pour que toutes les lignes aient la meme taille
 
-void	realloc_lines(t_cub *cub)
+void	realloc_lines(t_cub *cub, char **map)
 {
 	int		i;
 	int		len;
@@ -173,20 +174,20 @@ void	realloc_lines(t_cub *cub)
 	char	*old_line;
 
 	i = 0;
-	while (cub->map_cpy[i])
+	while (map[i])
 	{
-		len = ft_strlen(cub->map_cpy[i]);
+		len = ft_strlen(map[i]);
 		if (len < cub->map_width)
 		{
 			new_line = malloc(sizeof(char) * (cub->map_width + 1));
 			if (!new_line)
 				error_exit("Malloc error\n");
-			old_line = cub->map_cpy[i];
+			old_line = map[i];
 			ft_strcpy(new_line, old_line);
 			ft_memset(new_line + len, '1', cub->map_width - len);
 			new_line[cub->map_width] = '\0';
 			free(old_line);
-			cub->map_cpy[i] = new_line;
+			map[i] = new_line;
 		}
 		i++;
 	}

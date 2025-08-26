@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 21:47:56 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/25 21:31:20 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/08/26 21:38:55 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,8 @@ typedef struct s_cub
 	int			step_y;
 	double		wall_distance;
 	int			hit_side;
+	double		ray_pos_x;
+	double		ray_pos_y;
 	
 	
 	
@@ -146,8 +148,8 @@ int		esc_keypress(t_cub *cub);
 int		close_event(t_cub *cub);
 int		is_valid_char(char c);
 void	find_max_len(t_cub	*cub);
-void	level_all_lines(t_cub	*cub);
-void	realloc_lines(t_cub *cub);
+void	level_all_lines(t_cub	*cub, char **map);
+void	realloc_lines(t_cub *cub, char **map);
 int		find_map_start(char **file);
 char	**map_only_copy(char **file, int start);
 void	floodfill(t_cub *cub, int x, int y);
@@ -171,14 +173,13 @@ int		key_release(int keycode, t_cub *cub);
 //Drawing and rendering
 void	put_pixel_to_image(t_cub *cub, int x, int y, int color);
 void	render_minimap(t_cub *cub);
-void	draw_player_on_minimap(t_cub *cub);
 void	draw_map_tiles(t_cub *cub);
 void	draw_square(t_cub *cub, int x, int y, int color);
 void	clear_minimap_image(t_cub *cub);
 int		calculate_minimap_size(t_cub *cub);
 void	draw_square_player(t_cub *cub, int color);
 
-bool	in_map_range(t_cub *cub, int y, int x);
+bool	in_range(t_cub *cub, int y, int x);
 int		x_index(int x);
 int		y_index(int y);
 void	draw_ray(t_cub *cub);
@@ -198,5 +199,11 @@ void	dda(t_cub *cub);
 void	calculate_distance(t_cub *cub);
 void	draw_dda_ray(t_cub *cub);
 void	free_old_map(t_cub *cub);
+void	draw_grid(t_cub *cub);
+void	draw_simple_grid(t_cub *cub);
+
+void	ray_maths(t_cub *cub);
+
+
 
 #endif

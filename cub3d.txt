@@ -97,11 +97,22 @@ le fov est indexe sur le point de focus (point de contact du vecteur dir) ->plus
 
 
 
+calculer la direction du rayon en utiliser sin et cos
+set la position du depart DE MON RAYON (en pixels)
+convertir en coordonnee sur la map (position / tilesize)	--------
+calculer la distance entre les intersection (fabs(1/direction du rayon))
+creer step et side
+creer hit pour 1 si mur touche et 0 otherwise
+et side 0 si NS et 1 si EW vertical ou horizontal en gros
+calculer step and side
+algo DDA
+puis calculer la distance au mur une fois qu on a touche
+convertir en pixels
+dessiner de notre pos au mur grace a wall distance
 
 
 
-
-
+Penser a faire plusieurs rayon en cone
 
 
 
