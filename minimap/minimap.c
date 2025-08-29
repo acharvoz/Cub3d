@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 01:41:40 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/29 17:23:37 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/08/29 20:14:18 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,10 +43,10 @@ void	clear_minimap_image(t_cub *cub)
 	int	y;
 
 	y = 0;
-	while (y < cub->minimap_height)
+	while (y < cub->window_height)
 	{
 		x = 0;
-		while (x < cub->minimap_width)
+		while (x < cub->window_width)
 		{
 			put_pixel_to_image(cub, x, y, 0x808080);
 			x++;
@@ -61,12 +61,11 @@ void	put_pixel_to_image(t_cub *cub, int x, int y, int color)
 {
 	char	*dst;
 
-	if (x < 0 || x >= cub->minimap_width)
+	if (x < 0 || x >= cub->window_width)
 		return ;
-	if (y < 0 || y >= cub->minimap_height)
+	if (y < 0 || y >= cub->window_height)
 		return ;
 	dst = cub->minimap_data + (y * cub->minimap_line_len);
 	dst += (x * (cub->minimap_bpp / 8));
 	*(unsigned int *)dst = color;
 }
-

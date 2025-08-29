@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 21:47:56 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/29 18:33:53 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/08/29 21:52:02 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,10 +49,12 @@
 
 # define PI 3.141592653589793
 
-# define D2MODE 0//test
+# define D2MODE 1
+
 # define RAY_DEPTH 8
 
 # define FOV (PI / 3) //1 PI = 180 2 PI = 360
+# define MOVE_SPEED 1;
 
 typedef struct s_cub
 {
@@ -122,7 +124,11 @@ typedef struct s_cub
 	int		ceiling_color[3];
 	int		map_start_index;
 
-
+	void	*frame_img;
+	char	*frame_data;
+	int		frame_bpp;
+	int		frame_line_len;
+	int		frame_endian;
 	
 }				t_cub;
 
@@ -170,7 +176,7 @@ int		key_release(int keycode, t_cub *cub);
 
 //Drawing and rendering
 void	put_pixel_to_image(t_cub *cub, int x, int y, int color);
-void	render_minimap(t_cub *cub);
+void	render_game(t_cub *cub);
 void	draw_map_tiles(t_cub *cub);
 void	draw_square(t_cub *cub, int x, int y, int color);
 void	clear_minimap_image(t_cub *cub);
@@ -191,11 +197,10 @@ void	free_old_map(t_cub *cub);
 
 void	ray_maths(t_cub *cub);
 void	draw_fov(t_cub *cub);
-void	show_fov(t_cub *cub, double ray_angle);
+void	show_fov(t_cub *cub, double ray_angle, int col);
 
 void	draw_ceiling_floor(t_cub *cub);
-
-
-
+void	draw_wall_column(t_cub *cub, int col);
+int		check_collision(t_cub *cub, double new_x, double new_y);
 
 #endif

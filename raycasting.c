@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:23:25 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/29 17:46:30 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/08/29 22:24:19 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,14 +19,14 @@
 //2PI = 360degres donc + ou - pour tourner 1 sens ou dans l'autre
 //modifier pour bouger les bordures du FOV
 
-void	rotate_left(t_cub *cub)
+void	rotate_right(t_cub *cub)
 {
 	cub->player_angle += 0.005;
 	if (cub->player_angle >= 2 * PI)
 		cub->player_angle -= 2 * PI;
 }
 
-void	rotate_right(t_cub *cub)
+void	rotate_left(t_cub *cub)
 {
 	cub->player_angle -= 0.005;
 	if (cub->player_angle < 0)
@@ -119,10 +119,9 @@ void	calculate_distance(t_cub *cub)
 		cub->wall_distance = (cub->map_y * TILE_SIZE - cub->ray_pos_y
 				+ (1 - cub->step_y) * TILE_SIZE / 2) / cub->ray_dir_y;
 	cub->wall_distance = fabs(cub->wall_distance);
+	// printf("DIST (pixels) = %f\n", cub->wall_distance);
 	if (cub->wall_distance < 0)
 		cub->wall_distance = 0;
-	// printf("DIST (pixels) = %f\n", cub->wall_distance);
-	draw_dda_ray(cub);
 }
 
 void	draw_dda_ray(t_cub *cub)
@@ -154,34 +153,32 @@ void	draw_dda_ray(t_cub *cub)
 	afficher les rayons de tout le fov en 1 fois grace a l'affichage dans la memoire
 */
 
-void show_fov(t_cub *cub, double ray_angle)
+void	show_fov(t_cub *cub, double ray_angle, int col)
 {
-	// 1. Mettre à jour l'angle du rayon actuel
 	cub->ray_angle = ray_angle;
-	// 2. Recalculer ray_dir_x et ray_dir_y pour ce nouvel angle
 	cub->ray_dir_x = sin(cub->ray_angle);
 	cub->ray_dir_y = cos(cub->ray_angle);
-	// 3. Relancer tout le processus DDA pour ce rayon
-	ray_maths(cub);//refaire le process du seul rayon pour chaque rayon
-	// 4. draw_dda_ray() sera appelé automatiquement par ray_maths()
+	ray_maths(cub);
+	if (D2MODE)
+		draw_dda_ray(cub); // affichage en 2D
+	else
+		draw_wall_column(cub, col); // affichage en 3D
 }
 
 //calcul le rayon et la largeur de mon "cone de fov"
-//calcul aussi la wall distance et lance le dessin des murs en 3D
 
-void draw_fov(t_cub *cub)
+void	draw_fov(t_cub *cub)
 {
 	int		i;
 	double	ray_angle;
+
 	i = 0;
-	while (i < WINDOW_WIDTH)
+	while (i < cub->window_width)
 	{
-		ray_angle = (cub->player_angle - FOV/2) + (i * FOV / WINDOW_WIDTH);
-		show_fov(cub, ray_angle);
-		i++;// i = nbr de rayon en tout
+		ray_angle = (cub->player_angle - FOV/2) + (i * FOV / cub->window_width);
+		show_fov(cub, ray_angle, i);
+		i++;
 	}
-	mlx_put_image_to_window(cub->mlx_ptr, cub->win_ptr,
-		cub->minimap_img, 0, 0);
 }
 
 /*

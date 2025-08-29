@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/16 03:06:50 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/29 18:33:26 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/08/29 19:24:01 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ void	draw_map_tiles(t_cub *cub)
 
 //plus y'a de player_mouvements plus je me deplace vite
 
-void	render_minimap(t_cub *cub)
+void	render_game(t_cub *cub)
 {
 	if (D2MODE)
 	{
@@ -91,9 +91,8 @@ void	render_minimap(t_cub *cub)
 	else
 	{
 		draw_ceiling_floor(cub);
+		draw_fov(cub);
 	}
-	// if (D2MODE)
-		//affiche 3d;
 	player_movements(cub);
 	player_movements(cub);
 	player_movements(cub);

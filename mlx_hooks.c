@@ -6,13 +6,12 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/08 03:46:49 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/25 22:49:15 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/08/29 22:31:07 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-//check les deux coins du sens de direction (forward alors les deux en haut)
 int	move_forward(t_cub *cub)
 {
 	int	new_x;
@@ -94,12 +93,5 @@ int	move_right(t_cub *cub)
 	if (!in_range(cub, map_y, map_x) || cub->map_cpy[map_y][map_x] == '1')
 		return (0);
 	cub->player_x = new_x;
-	return (0);
-}
-
-int	esc_key(int keycode, t_cub *cub)
-{
-	if (keycode == ESC_KEY)
-		esc_keypress(cub);
 	return (0);
 }
