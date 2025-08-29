@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/16 03:06:50 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/25 22:48:36 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/08/29 18:33:26 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,11 +80,20 @@ void	draw_map_tiles(t_cub *cub)
 
 void	render_minimap(t_cub *cub)
 {
-	clear_minimap_image(cub);
-	draw_map_tiles(cub);
-	draw_square_player(cub, 0xFF0000);
+	if (D2MODE)
+	{
+		clear_minimap_image(cub);
+		draw_map_tiles(cub);
+		draw_square_player(cub, 0xFF0000);
+		draw_fov(cub);
+		draw_grid(cub);
+	}
+	else
+	{
+		draw_ceiling_floor(cub);
+	}
 	// if (D2MODE)
-	// 	draw_ray(cub);
+		//affiche 3d;
 	player_movements(cub);
 	player_movements(cub);
 	player_movements(cub);

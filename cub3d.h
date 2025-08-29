@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 21:47:56 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/26 21:38:55 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/08/29 18:33:53 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,10 +49,10 @@
 
 # define PI 3.141592653589793
 
-# define D2MODE 1//test
+# define D2MODE 0//test
 # define RAY_DEPTH 8
 
-# define FOV 60
+# define FOV (PI / 3) //1 PI = 180 2 PI = 360
 
 typedef struct s_cub
 {
@@ -150,7 +150,6 @@ int		is_valid_char(char c);
 void	find_max_len(t_cub	*cub);
 void	level_all_lines(t_cub	*cub, char **map);
 void	realloc_lines(t_cub *cub, char **map);
-int		find_map_start(char **file);
 char	**map_only_copy(char **file, int start);
 void	floodfill(t_cub *cub, int x, int y);
 int		get_map_height(t_cub *cub);
@@ -158,7 +157,6 @@ int		ft_intstrlen(char *str);
 int		is_config_line(char *line);
 int		check_all_elements(t_cub *cub);
 int		init_minimap(t_cub *cub);
-void	init_struct_2(t_cub *cub);
 
 //Mlx hooks / utils
 int		esc_key(int keycode, t_cub *cub);
@@ -178,31 +176,25 @@ void	draw_square(t_cub *cub, int x, int y, int color);
 void	clear_minimap_image(t_cub *cub);
 int		calculate_minimap_size(t_cub *cub);
 void	draw_square_player(t_cub *cub, int color);
+void	draw_grid(t_cub *cub);
 
 bool	in_range(t_cub *cub, int y, int x);
 int		x_index(int x);
 int		y_index(int y);
-void	draw_ray(t_cub *cub);
 void	rotate_right(t_cub *cub);
 void	rotate_left(t_cub *cub);
-void	draw_ceiling_floor(t_cub *cub);
-void	init_struct_3(t_cub *cub);
-void	put_pixel_to_image_game(t_cub *cub, int x, int y, int color);
-int		init_game_buffer(t_cub *cub);
-void	render_game_frame(t_cub *cub);
-void	init_raycasting(t_cub *cub);
-void	raycasting(t_cub *cub);
-void	dda_raycasting(t_cub *cub);
-void	draw_walls(t_cub *cub);
 void	step_and_side(t_cub *cub);
 void	dda(t_cub *cub);
 void	calculate_distance(t_cub *cub);
 void	draw_dda_ray(t_cub *cub);
 void	free_old_map(t_cub *cub);
-void	draw_grid(t_cub *cub);
-void	draw_simple_grid(t_cub *cub);
 
 void	ray_maths(t_cub *cub);
+void	draw_fov(t_cub *cub);
+void	show_fov(t_cub *cub, double ray_angle);
+
+void	draw_ceiling_floor(t_cub *cub);
+
 
 
 

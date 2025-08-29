@@ -115,6 +115,9 @@ dessiner de notre pos au mur grace a wall distance
 Penser a faire plusieurs rayon en cone
 
 
+26AOUT SOIR
+mon rayon bouge de case en case.
+le soucis c'est que le wall distance vaut 60 ou 120 ou 180 etc
 
 
 

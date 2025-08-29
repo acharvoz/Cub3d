@@ -6,7 +6,7 @@
 #    By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/05/16 21:47:49 by acharvoz          #+#    #+#              #
-#    Updated: 2025/08/25 21:20:09 by acharvoz         ###   ########.fr        #
+#    Updated: 2025/08/29 18:34:22 by acharvoz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,6 +24,7 @@ SRCS =			main.c								\
 				get_next_line/get_next_line_utils.c	\
 				raycasting.c						\
 				display_images.c					\
+				walls.c								\
 
 
 NAME = cub3D
