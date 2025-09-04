@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 21:47:56 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/29 21:52:02 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/09/04 23:59:48 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@
 # define RAY_DEPTH 8
 
 # define FOV (PI / 3) //1 PI = 180 2 PI = 360
-# define MOVE_SPEED 1;
+# define MOVE_SPEED 2;
 
 typedef struct s_cub
 {
@@ -124,12 +124,21 @@ typedef struct s_cub
 	int		ceiling_color[3];
 	int		map_start_index;
 
-	void	*frame_img;
-	char	*frame_data;
-	int		frame_bpp;
-	int		frame_line_len;
-	int		frame_endian;
-	
+	double	center_ray_dir_x;
+	double	center_ray_dir_y;
+	double	center_ray_angle;
+
+
+
+	double center_point_x;
+	double center_point_y;
+
+	double	dir_x;          // Direction de regard X
+	double	dir_y;          // Direction de regard Y  
+	double	plan_x;         // Plan de projection X
+	double	plan_y;         // Plan de projection Y
+	double	move_speed;     // Vitesse de mouvement
+	double	rot_speed;      // Vitesse de rotation
 }				t_cub;
 
 // Prototypes
@@ -202,5 +211,12 @@ void	show_fov(t_cub *cub, double ray_angle, int col);
 void	draw_ceiling_floor(t_cub *cub);
 void	draw_wall_column(t_cub *cub, int col);
 int		check_collision(t_cub *cub, double new_x, double new_y);
+void	calculate_center_point(t_cub *cub);
+void	init_player_angle(t_cub *cub);
+
+
+
+
+
 
 #endif

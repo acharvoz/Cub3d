@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:23:25 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/29 22:24:19 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/08/31 16:34:57 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,18 +19,29 @@
 //2PI = 360degres donc + ou - pour tourner 1 sens ou dans l'autre
 //modifier pour bouger les bordures du FOV
 
-void	rotate_right(t_cub *cub)
+void	init_player_angle(t_cub *cub)
 {
-	cub->player_angle += 0.005;
-	if (cub->player_angle >= 2 * PI)
-		cub->player_angle -= 2 * PI;
+	cub->player_angle = PI;  // 3.14159... (180 degrés)
+	cub->center_ray_dir_x = sin(cub->player_angle);  // sin(PI) = 0
+	cub->center_ray_dir_y = cos(cub->player_angle);  // cos(PI) = -1 (vers le bas)
 }
 
 void	rotate_left(t_cub *cub)
 {
-	cub->player_angle -= 0.005;
+	cub->player_angle += 0.05;
+	if (cub->player_angle >= 2 * PI)
+		cub->player_angle -= 2 * PI;
+	cub->center_ray_dir_x = sin(cub->player_angle);
+	cub->center_ray_dir_y = cos(cub->player_angle);
+}
+
+void	rotate_right(t_cub *cub)
+{
+	cub->player_angle -= 0.05;
 	if (cub->player_angle < 0)
 		cub->player_angle += 2 * PI;
+	cub->center_ray_dir_x = sin(cub->player_angle);
+	cub->center_ray_dir_y = cos(cub->player_angle);
 }
 
 void	ray_maths(t_cub *cub)
@@ -136,6 +147,8 @@ void	draw_dda_ray(t_cub *cub)
 	
 	while (distance < cub->wall_distance)
 	{
+		if (distance == cub->wall_distance / 2)
+			calculate_center_point(cub);
 		put_pixel_to_image(cub, (int)current_x, (int)current_y, 0x00FF00);
 		current_x += cub->ray_dir_x;
 		current_y += cub->ray_dir_y;
@@ -171,11 +184,14 @@ void	draw_fov(t_cub *cub)
 {
 	int		i;
 	double	ray_angle;
-
+	cub->center_ray_angle = cub->player_angle;
+	cub->center_ray_dir_x = sin(cub->center_ray_angle);
+	cub->center_ray_dir_y = cos(cub->center_ray_angle);
 	i = 0;
 	while (i < cub->window_width)
 	{
-		ray_angle = (cub->player_angle - FOV/2) + (i * FOV / cub->window_width);
+		ray_angle = (cub->player_angle - FOV / 2)
+			+ (i * FOV / cub->window_width);
 		show_fov(cub, ray_angle, i);
 		i++;
 	}

@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 21:51:05 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/29 19:16:41 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/08/31 16:34:55 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,4 +94,10 @@ void	init_struct(t_cub *cub)
 	cub->ceiling_color[1] = -1;
 	cub->ceiling_color[2] = -1;
 	cub->map_start_index = 0;
+	cub->center_ray_dir_x = 0;
+	cub->center_ray_dir_y = 0;
+    cub->center_ray_angle = 0;
+    cub->center_point_x = 0;
+    cub->center_point_y = 0;
+	init_player_angle(cub);
 }

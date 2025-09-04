@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 00:42:31 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/29 19:07:03 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/08/31 15:52:17 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,6 +93,17 @@ int	parse_map(t_cub *cub)
 	}
 	if (player_nbr_valid != 1)
 		error_exit("Error :\nInvalid player number\n");
+	if (cub->player_orientation == 'N')
+		cub->player_angle = 0;
+	else if (cub->player_orientation == 'S')
+		cub->player_angle = PI;
+	else if (cub->player_orientation == 'E')
+		cub->player_angle = PI/2;
+	else if (cub->player_orientation == 'W')
+		cub->player_angle = -PI/2;
+
+	cub->center_ray_dir_x = sin(cub->player_angle);
+	cub->center_ray_dir_y = cos(cub->player_angle);
 	return (0);
 }
 

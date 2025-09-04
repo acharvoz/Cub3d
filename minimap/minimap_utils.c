@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/16 03:06:50 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/29 19:24:01 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/08/31 15:46:16 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,11 +93,6 @@ void	render_game(t_cub *cub)
 		draw_ceiling_floor(cub);
 		draw_fov(cub);
 	}
-	player_movements(cub);
-	player_movements(cub);
-	player_movements(cub);
-	player_movements(cub);
-	player_movements(cub);
 	player_movements(cub);
 	mlx_put_image_to_window(cub->mlx_ptr, cub->win_ptr, cub->minimap_img, 0, 0);
 }

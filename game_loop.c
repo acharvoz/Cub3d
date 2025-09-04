@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 03:06:20 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/29 18:38:30 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/08/29 22:55:38 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 int	game_loop(t_cub *cub)
 {
-	player_movements(cub);
 	render_game(cub);
 	// draw_dda_ray(cub);
 	// printf("player_angle = %f\n", cub->player_angle);
