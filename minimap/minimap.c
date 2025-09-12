@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 01:41:40 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/29 20:14:18 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/09/05 02:33:53 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,11 @@
 int	init_minimap(t_cub *cub)
 {
 	calculate_minimap_size(cub);
+	if (cub->minimap_width <= 0 || cub->minimap_height <= 0)
+	{
+		printf("Error: minimap size is invalid (width=%d, height=%d)\n", cub->minimap_width, cub->minimap_height);
+		return (-1);
+	}
 	cub->minimap_img = mlx_new_image(cub->mlx_ptr,
 			cub->minimap_width, cub->minimap_height);
 	if (!cub->minimap_img)
@@ -43,10 +48,10 @@ void	clear_minimap_image(t_cub *cub)
 	int	y;
 
 	y = 0;
-	while (y < cub->window_height)
+	while (y < cub->minimap_height)
 	{
 		x = 0;
-		while (x < cub->window_width)
+		while (x < cub->minimap_width)
 		{
 			put_pixel_to_image(cub, x, y, 0x808080);
 			x++;
@@ -61,9 +66,11 @@ void	put_pixel_to_image(t_cub *cub, int x, int y, int color)
 {
 	char	*dst;
 
-	if (x < 0 || x >= cub->window_width)
+	if (!cub->minimap_data)
 		return ;
-	if (y < 0 || y >= cub->window_height)
+	if (x < 0 || x >= cub->minimap_width)
+		return ;
+	if (y < 0 || y >= cub->minimap_height)
 		return ;
 	dst = cub->minimap_data + (y * cub->minimap_line_len);
 	dst += (x * (cub->minimap_bpp / 8));

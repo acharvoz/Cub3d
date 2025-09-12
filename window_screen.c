@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/07 01:43:25 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/29 20:27:24 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/09/05 02:18:35 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 //initialise les variables de la mlx
 
-int	init_mlx(t_cub *cub)//a completer
+int	init_mlx(t_cub *cub)
 {
 	cub->mlx_ptr = mlx_init();
 	if (!cub->mlx_ptr)

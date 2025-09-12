@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:23:25 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/31 16:34:57 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/09/09 04:37:21 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,29 +19,33 @@
 //2PI = 360degres donc + ou - pour tourner 1 sens ou dans l'autre
 //modifier pour bouger les bordures du FOV
 
-void	init_player_angle(t_cub *cub)
+void	init_player(t_cub *cub)
 {
-	cub->player_angle = PI;  // 3.14159... (180 degrés)
-	cub->center_ray_dir_x = sin(cub->player_angle);  // sin(PI) = 0
-	cub->center_ray_dir_y = cos(cub->player_angle);  // cos(PI) = -1 (vers le bas)
+	cub->player_x = 3 * TILE_SIZE;
+	cub->player_y = 3 * TILE_SIZE;
+}
+
+void	rotate(t_cub *cub, double rot)
+{
+	double old_dir_x;
+	double old_plane_x;
+
+	old_dir_x = cub->dir_x;
+	old_plane_x = cub->plane_x;
+	cub->dir_x = cub->dir_x * cos(rot) - cub->dir_y * sin(rot);
+	cub->dir_y = old_dir_x * sin(rot) + cub->dir_y * cos(rot);
+	cub->plane_x = cub->plane_x * cos(rot) - cub->plane_y * sin(rot);
+	cub->plane_y = old_plane_x * sin(rot) + cub->plane_y * cos(rot);
 }
 
 void	rotate_left(t_cub *cub)
 {
-	cub->player_angle += 0.05;
-	if (cub->player_angle >= 2 * PI)
-		cub->player_angle -= 2 * PI;
-	cub->center_ray_dir_x = sin(cub->player_angle);
-	cub->center_ray_dir_y = cos(cub->player_angle);
+	rotate(cub, -0.05);
 }
 
 void	rotate_right(t_cub *cub)
 {
-	cub->player_angle -= 0.05;
-	if (cub->player_angle < 0)
-		cub->player_angle += 2 * PI;
-	cub->center_ray_dir_x = sin(cub->player_angle);
-	cub->center_ray_dir_y = cos(cub->player_angle);
+	rotate(cub, 0.05);
 }
 
 void	ray_maths(t_cub *cub)
@@ -135,6 +139,8 @@ void	calculate_distance(t_cub *cub)
 		cub->wall_distance = 0;
 }
 
+//trouver ici l'endroit de contact pour draw textures
+
 void	draw_dda_ray(t_cub *cub)
 {
 	double	current_x;
@@ -161,10 +167,7 @@ void	draw_dda_ray(t_cub *cub)
 	}
 }
 
-/*
-	utiliser la boucle de draw_dda_ray pour afficher le fov
-	afficher les rayons de tout le fov en 1 fois grace a l'affichage dans la memoire
-*/
+//affiche le fov et appel en fonction du mode
 
 void	show_fov(t_cub *cub, double ray_angle, int col)
 {
@@ -182,27 +185,26 @@ void	show_fov(t_cub *cub, double ray_angle, int col)
 
 void	draw_fov(t_cub *cub)
 {
-	int		i;
-	double	ray_angle;
-	cub->center_ray_angle = cub->player_angle;
-	cub->center_ray_dir_x = sin(cub->center_ray_angle);
-	cub->center_ray_dir_y = cos(cub->center_ray_angle);
+	int i;
+	double camera_x;
+	double ray_dir_x;
+	double ray_dir_y;
+	
 	i = 0;
 	while (i < cub->window_width)
 	{
-		ray_angle = (cub->player_angle - FOV / 2)
-			+ (i * FOV / cub->window_width);
-		show_fov(cub, ray_angle, i);
+		camera_x = 2 * i / (double)cub->window_width - 1;
+		ray_dir_x = cub->dir_x + cub->plane_x * camera_x;
+		ray_dir_y = cub->dir_y + cub->plane_y * camera_x;
+		cub->ray_pos_x = cub->player_x;
+		cub->ray_pos_y = cub->player_y;
+		cub->ray_dir_x = ray_dir_x;
+		cub->ray_dir_y = ray_dir_y;
+		ray_maths(cub);
+		if (D2MODE)
+			draw_dda_ray(cub);
+		else
+			draw_wall_column(cub, i);
 		i++;
 	}
 }
-
-/*
-Résultat :
-
-Chaque rayon correspond à une colonne de l'écran
-La distance trouvée par chaque rayon déterminera la hauteur du mur à dessiner dans cette colonne
-Plus le mur est proche, plus la colonne sera haute
-Plus le mur est loin, plus la colonne sera petite
-
-*/

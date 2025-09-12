@@ -154,10 +154,6 @@ FOV utilise degres -> pi (90 degres = angle droit)
 
 
 
-
-
-
-
 Étape 1 : Initialisation du rayon
 
 Calculer ray_dir_x = cos(ray_angle) et ray_dir_y = sin(ray_angle)
@@ -192,3 +188,15 @@ Indices pratiques
 delta_x = abs(1.0 / ray_dir_x) (attention à la division par zéro)
 Les positions du joueur sont en pixels, les positions de grille en cases
 hit_side : 0 pour murs Nord/Sud, 1 pour murs Est/Ouest
+
+
+
+resolution soucis de drift : 
+
+The drift was caused by using trigonometric formulas for movement instead of explicit direction and plane vectors.
+Lode's method uses vector math for movement, which is more robust and avoids drift.
+
+A FAIRE 08/09
+
+Parsing si fichier de texture vide.
+Appliquer la texture voulue au cub.

@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/16 03:06:50 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/31 15:46:16 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/09/09 01:44:10 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,8 @@ void	draw_square_player(t_cub *cub, int color)
 	int	j;
 	int	start_x;
 	int	start_y;
+	int	px;
+	int	py;
 
 	start_x = cub->player_x - PLAYER_SIZE_MINIMAP / 2;
 	start_y = cub->player_y - PLAYER_SIZE_MINIMAP / 2;
@@ -47,7 +49,10 @@ void	draw_square_player(t_cub *cub, int color)
 		j = 0;
 		while (j < PLAYER_SIZE_MINIMAP)
 		{
-			put_pixel_to_image(cub, start_x + j, start_y + i, color);
+			px = start_x + j;
+			py = start_y + i;
+			if (px >= 0 && px < cub->minimap_width && py >= 0 && py < cub->minimap_height)
+				put_pixel_to_image(cub, px, py, color);
 			j++;
 		}
 		i++;
@@ -76,23 +81,27 @@ void	draw_map_tiles(t_cub *cub)
 	}
 }
 
-//plus y'a de player_mouvements plus je me deplace vite
-
-void	render_game(t_cub *cub)
+void	draw_grid(t_cub *cub)
 {
-	if (D2MODE)
+	int	x;
+	int	y;
+
+	y = 0;
+	while (y <= cub->map_height * TILE_SIZE)
 	{
-		clear_minimap_image(cub);
-		draw_map_tiles(cub);
-		draw_square_player(cub, 0xFF0000);
-		draw_fov(cub);
-		draw_grid(cub);
+		x = -1;
+		while (x++ <= cub->map_width * TILE_SIZE)
+			put_pixel_to_image(cub, x, y, 0xFFFFFF);
+		y += TILE_SIZE;
 	}
-	else
+	mlx_put_image_to_window(cub->mlx_ptr, cub->win_ptr, cub->minimap_img, x, y);
+	x = 0;
+	while (x <= cub->map_width * TILE_SIZE)
 	{
-		draw_ceiling_floor(cub);
-		draw_fov(cub);
+		y = -1;
+		while (y++ <= cub->map_height * TILE_SIZE)
+			put_pixel_to_image(cub, x, y, 0xFFFFFF);
+		x += TILE_SIZE;
 	}
-	player_movements(cub);
-	mlx_put_image_to_window(cub->mlx_ptr, cub->win_ptr, cub->minimap_img, 0, 0);
+	mlx_put_image_to_window(cub->mlx_ptr, cub->win_ptr, cub->minimap_img, x, y);
 }

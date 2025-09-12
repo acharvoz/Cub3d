@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 21:51:05 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/31 16:34:55 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/09/13 00:57:28 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,8 @@ int	main(int argc, char **argv)
 	parsing_start(argc, argv, &cub);
 	if (init_mlx(&cub) != 0)
 		error_exit("MLX initialization failed\n");
+	init_textures(&cub);
+	init_one_texture(&cub);
 	if (!create_window(&cub))
 		error_exit("Window creation failed\n");
 	if (init_minimap(&cub) != 0)
@@ -62,8 +64,12 @@ void	init_struct(t_cub *cub)
 	cub->minimap_height = 0;
 	cub->player_x = -1;
 	cub->player_y = -1;
-	cub->player_orientation = 0;
-	cub->player_angle = 0;
+	cub->dir_x = 0;
+	cub->dir_y = 1;
+	cub->plane_x = 0;
+	cub->plane_y = 0;
+	cub->move_speed = MOVE_SPEED;
+	cub->rot_speed = 0.05;
 	cub->ray_angle = 0;
 	cub->ray_dir_x = 0;
 	cub->ray_dir_y = 0;
@@ -96,8 +102,10 @@ void	init_struct(t_cub *cub)
 	cub->map_start_index = 0;
 	cub->center_ray_dir_x = 0;
 	cub->center_ray_dir_y = 0;
-    cub->center_ray_angle = 0;
-    cub->center_point_x = 0;
-    cub->center_point_y = 0;
-	init_player_angle(cub);
+	cub->center_ray_angle = 0;
+	cub->center_point_x = 0;
+	cub->center_point_y = 0;
+	cub->player_angle = 0;
+	// init_textures(cub);
+	init_player(cub);
 }

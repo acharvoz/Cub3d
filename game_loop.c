@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/15 03:06:20 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/29 22:55:38 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/09/05 05:10:42 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,21 @@
 
 int	game_loop(t_cub *cub)
 {
-	render_game(cub);
-	// draw_dda_ray(cub);
-	// printf("player_angle = %f\n", cub->player_angle);
-	// printf("player_x = %d\n", cub->player_x);
+	if (D2MODE)
+	{
+		clear_minimap_image(cub);
+		draw_map_tiles(cub);
+		draw_square_player(cub, 0xFF0000);
+		draw_fov(cub);
+		draw_grid(cub);
+	}
+	else
+	{
+		draw_ceiling_floor(cub);
+		draw_fov(cub);
+	}
+	player_movements(cub);
+	mlx_put_image_to_window(cub->mlx_ptr, cub->win_ptr, cub->minimap_img, 0, 0);
 	return (0);
 }
 
@@ -65,46 +76,20 @@ int	player_movements(t_cub *cub)
 	if (cub->move_forward)
 		move_forward(cub);
 	if (cub->move_left)
+	{
 		move_left(cub);
+		move_left(cub);
+	}
 	if (cub->move_backward)
 		move_backward(cub);
 	if (cub->move_right)
+	{
 		move_right(cub);
+		move_right(cub);
+	}
 	if (cub->rotate_right)
 		rotate_right(cub);
 	if (cub->rotate_left)
 		rotate_left(cub);
 	return (0);
 }
-
-void	draw_grid(t_cub *cub)
-{
-	int	x;
-	int	y;
-
-	y = 0;
-	while (y <= cub->map_height * TILE_SIZE)
-	{
-		x = -1;
-		while (x++ <= cub->map_width * TILE_SIZE)
-			put_pixel_to_image(cub, x, y, 0xFFFFFF);
-		y += TILE_SIZE;
-	}
-	mlx_put_image_to_window(cub->mlx_ptr, cub->win_ptr, cub->minimap_img, x, y);
-	x = 0;
-	while (x <= cub->map_width * TILE_SIZE)
-	{
-		y = -1;
-		while (y++ <= cub->map_height * TILE_SIZE)
-			put_pixel_to_image(cub, x, y, 0xFFFFFF);
-		x += TILE_SIZE;
-	}
-	mlx_put_image_to_window(cub->mlx_ptr, cub->win_ptr, cub->minimap_img, x, y);
-}
-
-/*
-	|| keycode == ARROW_LEFT
-	|| keycode == ARROW_RIGHT
-	pour le deplacement de la camera
-*/
-

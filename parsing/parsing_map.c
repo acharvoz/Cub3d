@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 00:42:31 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/31 15:52:17 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/09/05 05:18:54 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ int	get_map_height(t_cub *cub)
 
 //verifie les carac de la map et stock le sens du player et sa position
 
-int	parse_map(t_cub *cub)
+void	parse_map(t_cub *cub)
 {
 	int		i;
 	int		j;
@@ -93,18 +93,38 @@ int	parse_map(t_cub *cub)
 	}
 	if (player_nbr_valid != 1)
 		error_exit("Error :\nInvalid player number\n");
-	if (cub->player_orientation == 'N')
-		cub->player_angle = 0;
-	else if (cub->player_orientation == 'S')
-		cub->player_angle = PI;
-	else if (cub->player_orientation == 'E')
-		cub->player_angle = PI/2;
-	else if (cub->player_orientation == 'W')
-		cub->player_angle = -PI/2;
-
+	player_orientation(cub);
 	cub->center_ray_dir_x = sin(cub->player_angle);
 	cub->center_ray_dir_y = cos(cub->player_angle);
-	return (0);
+}
+
+void	player_orientation(t_cub *cub)
+{
+	if (cub->player_orientation == 'N')
+	{
+		cub->dir_x = 0;
+		cub->dir_y = -1;
+	}
+	else if (cub->player_orientation == 'S')
+	{
+		cub->player_angle = PI;
+		cub->dir_x = 0;
+		cub->dir_y = 1;
+	}
+	else if (cub->player_orientation == 'E')
+	{
+		cub->player_angle = PI / 2;
+		cub->dir_x = 1;
+		cub->dir_y = 0;
+	}
+	else if (cub->player_orientation == 'W')
+	{
+		cub->player_angle = -PI / 2;
+		cub->dir_x = -1;
+		cub->dir_y = 0;
+	}
+	cub->plane_x = -cub->dir_y * tan(FOV / 2);
+	cub->plane_y = cub->dir_x * tan(FOV / 2);
 }
 
 //remplie la copy de X (totalement) peut etre ici origine soucis x y

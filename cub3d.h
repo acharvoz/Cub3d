@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 21:47:56 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/09/04 23:59:48 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/09/13 01:23:59 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,16 +49,17 @@
 
 # define PI 3.141592653589793
 
-# define D2MODE 1
+# define D2MODE 0
 
 # define RAY_DEPTH 8
 
-# define FOV (PI / 3) //1 PI = 180 2 PI = 360
-# define MOVE_SPEED 2;
+# define FOV (PI / 2) // == 90 //1 PI = 180 2 PI = 360 max pi min aucun
+# define MOVE_SPEED 2
+
+# define TEXT_SIZE 480 //texture size
 
 typedef struct s_cub
 {
-	
 	// Raycasting
 	double		player_angle;
 	double		ray_angle;
@@ -77,22 +78,19 @@ typedef struct s_cub
 	double		ray_pos_x;
 	double		ray_pos_y;
 	
-	
-	
 	// Map
 	char		**map;
 	char		**map_cpy;
 	int			map_width;
 	int			map_height;
-	int			player_x;	// position en pixels
-	int			player_y;	// position en pixels
+	double		player_x;	// position en pixels
+	double		player_y;	// position en pixels
 	char		player_orientation;
-
 
 	// MLX
 	void		*mlx_ptr;
 	void		*win_ptr;
-	
+
 	// Minimap
 	void		*minimap_img;
 	char		*minimap_data;
@@ -101,7 +99,6 @@ typedef struct s_cub
 	int			minimap_endian;
 	int			minimap_width;
 	int			minimap_height;
-	
 
 	//Largeur hauteur x y
 	int			window_width;
@@ -113,7 +110,6 @@ typedef struct s_cub
 	int			move_left;
 	int			rotate_left;
 	int			rotate_right;
-
 
 	//Informations fichier .cub
 	char	*texture_north;
@@ -128,26 +124,30 @@ typedef struct s_cub
 	double	center_ray_dir_y;
 	double	center_ray_angle;
 
-
-
-	double center_point_x;
+	double center_point_x;		//centre du joueur
 	double center_point_y;
+	double	plane_x;			//vecteur du plan de la cam (FOV)
+	double	plane_y;
+	double	dir_x;				// vecteur directionnels du joueur
+	double	dir_y;
+	double	move_speed;
+	double	rot_speed;
 
-	double	dir_x;          // Direction de regard X
-	double	dir_y;          // Direction de regard Y  
-	double	plan_x;         // Plan de projection X
-	double	plan_y;         // Plan de projection Y
-	double	move_speed;     // Vitesse de mouvement
-	double	rot_speed;      // Vitesse de rotation
+	//tests
+	// Images MLX chargées (à ajouter dans votre structure)
+	void	*img_texture_north;
+	void	*img_texture_south; 
+	void	*img_texture_west;
+	void	*img_texture_east;
+
 }				t_cub;
 
-// Prototypes
 
 //Parsing / init / utils
 int		init_mlx(t_cub *cub);
 void	*create_window(t_cub *cub);
 int		parsing_start(int argc, char **argv, t_cub *cub);
-int		parse_map(t_cub *cub);
+void	parse_map(t_cub *cub);
 void	fill_copy(t_cub *cub);
 int		is_player(char c);
 char	**get_file(char *filename, t_cub *cub);
@@ -185,7 +185,6 @@ int		key_release(int keycode, t_cub *cub);
 
 //Drawing and rendering
 void	put_pixel_to_image(t_cub *cub, int x, int y, int color);
-void	render_game(t_cub *cub);
 void	draw_map_tiles(t_cub *cub);
 void	draw_square(t_cub *cub, int x, int y, int color);
 void	clear_minimap_image(t_cub *cub);
@@ -212,9 +211,19 @@ void	draw_ceiling_floor(t_cub *cub);
 void	draw_wall_column(t_cub *cub, int col);
 int		check_collision(t_cub *cub, double new_x, double new_y);
 void	calculate_center_point(t_cub *cub);
-void	init_player_angle(t_cub *cub);
+void	init_player(t_cub *cub);
+
+void	rotate(t_cub *cub, double rot);
+void	player_orientation(t_cub *cub);
 
 
+
+
+void	init_textures(t_cub *cub);
+void	draw_wall_column(t_cub *cub, int col);
+void	init_one_texture(t_cub *cub);
+int		get_texture_pixel(t_cub *cub, int tex_x, int tex_y);
+void	draw_wall_texture(t_cub *cub, int wall_end, int wall_start, int col);
 
 
 

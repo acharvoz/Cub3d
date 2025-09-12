@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 17:12:17 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/08/31 16:38:18 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/09/05 02:18:05 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,29 +39,26 @@ int	esc_key(int keycode, t_cub *cub)
 
 int	check_collision(t_cub *cub, double new_x, double new_y)
 {
-	int	map_x, map_y;
-	int	half_size = PLAYER_SIZE_MINIMAP / 2;
+	int	map_x;
+	int	map_y;
+	int	half_size;
 
-	// Vérifier les 4 coins du joueur
+	half_size = PLAYER_SIZE_MINIMAP / 2;
 	map_x = x_index(new_x - half_size);
 	map_y = y_index(new_y - half_size);
 	if (!in_range(cub, map_y, map_x) || cub->map_cpy[map_y][map_x] == '1')
 		return (0);
-	
 	map_x = x_index(new_x + half_size);
 	map_y = y_index(new_y - half_size);
 	if (!in_range(cub, map_y, map_x) || cub->map_cpy[map_y][map_x] == '1')
 		return (0);
-	
 	map_x = x_index(new_x - half_size);
 	map_y = y_index(new_y + half_size);
 	if (!in_range(cub, map_y, map_x) || cub->map_cpy[map_y][map_x] == '1')
 		return (0);
-	
 	map_x = x_index(new_x + half_size);
 	map_y = y_index(new_y + half_size);
 	if (!in_range(cub, map_y, map_x) || cub->map_cpy[map_y][map_x] == '1')
 		return (0);
-	
 	return (1);
 }
