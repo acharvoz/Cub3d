@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 21:47:56 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/09/13 01:23:59 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/09/13 02:58:01 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -133,7 +133,6 @@ typedef struct s_cub
 	double	move_speed;
 	double	rot_speed;
 
-	//tests
 	// Images MLX chargées (à ajouter dans votre structure)
 	void	*img_texture_north;
 	void	*img_texture_south; 
@@ -226,6 +225,7 @@ int		get_texture_pixel(t_cub *cub, int tex_x, int tex_y);
 void	draw_wall_texture(t_cub *cub, int wall_end, int wall_start, int col);
 
 
+void	free_textures(t_cub *cub);
 
 
 #endif

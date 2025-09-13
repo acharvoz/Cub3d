@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 21:51:05 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/09/13 00:57:28 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/09/13 02:52:09 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,6 @@
 int	main(int argc, char **argv)
 {
 	t_cub	cub;
-	int	x = 0;
-	int	y = 0;
 
 	init_struct(&cub);
 	parsing_start(argc, argv, &cub);
@@ -30,17 +28,6 @@ int	main(int argc, char **argv)
 		error_exit("Window creation failed\n");
 	if (init_minimap(&cub) != 0)
 		error_exit("Minimap initialization failed\n");
-	while(cub.map[x])
-	{
-		y = 0;
-		while(cub.map[x][y])
-		{
-			printf("%c", cub.map[x][y]);
-			y++;
-		}
-		printf("\n");
-		x++;
-	}
 	mlx_loop_hook(cub.mlx_ptr, game_loop, &cub);
 	mlx_hook(cub.win_ptr, 2, 1L << 0, key_press, &cub);
 	mlx_hook(cub.win_ptr, 3, 1L << 1, key_release, &cub);

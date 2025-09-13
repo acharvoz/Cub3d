@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 18:27:43 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/09/13 01:26:54 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/09/13 03:37:04 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,29 +48,40 @@ void	draw_ceiling_floor(t_cub *cub)
 	mlx_put_image_to_window(cub->mlx_ptr, cub->win_ptr, cub->minimap_img, 0, 0);
 }
 
-void	draw_wall_column(t_cub *cub, int col)
+void draw_wall_column(t_cub *cub, int col)
 {
-	int	wall_height;
-	int	wall_start;
-	int	wall_end;
-
-	wall_height = (int)(cub->window_height / cub->wall_distance * TILE_SIZE);
-	wall_start = (cub->window_height - wall_height) / 2;
-	wall_end = wall_start + wall_height;
-	if (wall_start < 0)
-		wall_start = 0;
-	if (wall_end >= cub->window_height)
-		wall_end = cub->window_height - 1;
-	draw_wall_texture(cub, wall_end, wall_start, col);
+    int wall_height;
+    int wall_start;
+    int wall_end;
+    double safe_distance;
+    
+    // Prevent wall_distance from being too small
+    safe_distance = cub->wall_distance;
+    if (safe_distance < 0.1)  // Minimum distance threshold
+        safe_distance = 0.1;
+    
+    wall_height = (int)(cub->window_height / safe_distance * TILE_SIZE);
+    wall_start = (cub->window_height - wall_height) / 2;
+    wall_end = wall_start + wall_height;
+    
+    if (wall_start < 0)
+        wall_start = 0;
+    if (wall_end >= cub->window_height)
+        wall_end = cub->window_height - 1;
+        
+    draw_wall_texture(cub, wall_end, wall_start, col);
 }
 
-void	draw_wall_texture(t_cub *cub, int wall_end, int wall_start, int col)
+void draw_wall_texture(t_cub *cub, int wall_end, int wall_start, int col)
 {
-	int	i;
-	int	tex_x;
-	int	tex_y;
-	int	color;
-	double wall_hit_x;
+	int		i;
+	int		tex_x;
+	int		tex_y;
+	int		color;
+	double	wall_hit_x;
+	double	step;
+	double	tex_pos;
+	int		actual_wall_height;
 
 	if (cub->hit_side == 0)
 		wall_hit_x = cub->player_y + cub->wall_distance * cub->ray_dir_y;
@@ -83,23 +94,28 @@ void	draw_wall_texture(t_cub *cub, int wall_end, int wall_start, int col)
 		tex_x = 0;
 	if (tex_x >= TEXT_SIZE)
 		tex_x = TEXT_SIZE - 1;
+	actual_wall_height = (int)(cub->window_height / cub->wall_distance * TILE_SIZE);
+	step = (double)TEXT_SIZE / actual_wall_height;
+	tex_pos = (wall_start - (cub->window_height - actual_wall_height) / 2) * step;
 	i = wall_start;
 	while(i <= wall_end)
 	{
-		tex_y = ((i - wall_start) * TEXT_SIZE) / (wall_end - wall_start + 1);
-		if (tex_y < 0) 
+		tex_y = (int)tex_pos;
+		if (tex_y < 0)
 			tex_y = 0;
-		if (tex_y >= TEXT_SIZE) 
+		if (tex_y >= TEXT_SIZE)
 			tex_y = TEXT_SIZE - 1;
+			
 		color = get_texture_pixel(cub, tex_x, tex_y);
 		put_pixel_to_image(cub, col, i, color);
+		tex_pos += step;
 		i++;
 	}
 }
 
 void	init_one_texture(t_cub *cub)
 {
-	int tmp;
+	int	tmp;
 	
 	tmp= TEXT_SIZE;
 	cub->img_texture_north = mlx_xpm_file_to_image(cub->mlx_ptr, 
@@ -132,16 +148,28 @@ int	get_texture_pixel(t_cub *cub, int tex_x, int tex_y)
 
 void	init_textures(t_cub *cub)
 {
-	int	trash;
+	int	tmp;
 
-	trash = TEXT_SIZE;
-	cub->texture_north = mlx_xpm_file_to_image(cub->mlx_ptr, "./textures/north.xpm", &trash, &trash);
-	cub->texture_south = mlx_xpm_file_to_image(cub->mlx_ptr, "./textures/south.xpm", &trash, &trash);
-	cub->texture_west = mlx_xpm_file_to_image(cub->mlx_ptr, "./textures/west.xpm", &trash, &trash);
-	cub->texture_east = mlx_xpm_file_to_image(cub->mlx_ptr, "./textures/south.xpm", &trash, &trash);
+	tmp = TEXT_SIZE;
+	cub->texture_north = mlx_xpm_file_to_image(cub->mlx_ptr, "./textures/north.xpm", &tmp, &tmp);
+	cub->texture_south = mlx_xpm_file_to_image(cub->mlx_ptr, "./textures/south.xpm", &tmp, &tmp);
+	cub->texture_west = mlx_xpm_file_to_image(cub->mlx_ptr, "./textures/west.xpm", &tmp, &tmp);
+	cub->texture_east = mlx_xpm_file_to_image(cub->mlx_ptr, "./textures/east.xpm", &tmp, &tmp);
 	if (!cub->texture_north || !cub->texture_south || !cub->texture_west || !cub->texture_east)
 	{
-		printf("aled\n");
+		printf("Error in charging textures\n");
 		exit(1);
 	}
 }
+
+// void	free_textures(t_cub *cub)
+// {
+// 	free(cub->texture_north);
+// 	free(cub->texture_south);
+// 	free(cub->texture_west);
+// 	free(cub->texture_east);
+// 	mlx_destroy_image(cub->mlx_ptr, cub->img_texture_north);
+// 	mlx_destroy_image(cub->mlx_ptr, cub->img_texture_south);
+// 	mlx_destroy_image(cub->mlx_ptr, cub->img_texture_west);
+// 	mlx_destroy_image(cub->mlx_ptr, cub->img_texture_east);
+// }
