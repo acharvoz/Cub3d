@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 01:17:23 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/10/13 16:16:41 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/10/13 19:06:37 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,10 @@
 
 //changer pour clean exit
 
-void	error_exit(char *msg)
+void	error_exit(t_cub *cub, char *msg)
 {
 	printf("%s", msg);
+	close_event(cub);
 	exit(EXIT_FAILURE);
 }
 
@@ -24,7 +25,7 @@ void	cleanup_resources(t_cub *cub)
 {
 	int	i;
 
-	if (cub->map_cpy)
+	if (cub->map_cpy && cub->map_cpy != cub->map)
 	{
 		i = 0;
 		while (i < cub->map_height && cub->map_cpy[i])
@@ -69,10 +70,10 @@ int	close_event(t_cub *cub)
 	cleanup_resources(cub);
 	if (cub->win_ptr)
 		mlx_destroy_window(cub->mlx_ptr, cub->win_ptr);
-	if (cub->mlx_ptr)
+	if (cub->img_texture_north)
 	{
-		mlx_destroy_display(cub->mlx_ptr);
-		free(cub->mlx_ptr);
+		mlx_destroy_image(cub->mlx_ptr, cub->img_texture_north);
+		cub->img_texture_north = NULL;
 	}
 	exit(0);
 }

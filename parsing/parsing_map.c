@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 00:42:31 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/10/13 16:03:55 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/10/13 18:59:32 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 int	parsing_start(int argc, char **argv, t_cub *cub)
 {
 	if (argc != 2)
-		error_exit("Error\n : wrong number of arguments\n");
+		error_exit(cub, "Error\n : wrong number of arguments\n");
 	get_file(argv[1], cub);
 	free_old_map(cub);
 	parse_map(cub);
@@ -40,14 +40,14 @@ void	floodfill(t_cub *cub, int x, int y)
 	int	line_len;
 
 	if (x < 0 || y < 0 || x >= cub->map_height)
-		error_exit("Error :\nMap isn't closed properly\n");
+		error_exit(cub, "Error :\nMap isn't closed properly\n");
 	line_len = ft_intstrlen(cub->map_cpy[x]);
 	if (y >= line_len)
-		error_exit("Error :\nMap isn't closed properly\n");
+		error_exit(cub, "Error :\nMap isn't closed properly\n");
 	if (cub->map_cpy[x][y] == '1' || cub->map_cpy[x][y] == 'X')
 		return ;
 	if (cub->map_cpy[x][y] == ' ')
-		error_exit("Error :\nMap isn't closed properly\n");
+		error_exit(cub, "Error :\nMap isn't closed properly\n");
 	cub->map_cpy[x][y] = 'X';
 	floodfill(cub, x + 1, y);
 	floodfill(cub, x - 1, y);
@@ -80,7 +80,7 @@ void	parse_map(t_cub *cub)
 		}
 	}
 	if (player_nbr_valid != 1)
-		error_exit("Error :\nInvalid player number\n");
+		error_exit(cub, "Error :\nInvalid player number\n");
 	player_orientation(cub);
 	cub->center_ray_dir_x = sin(cub->player_angle);
 	cub->center_ray_dir_y = cos(cub->player_angle);

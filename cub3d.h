@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 21:47:56 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/10/13 18:40:12 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/10/13 19:04:15 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -158,12 +158,12 @@ void	parse_map(t_cub *cub);
 void	fill_copy(t_cub *cub);
 int		is_player(char c);
 char	**get_file(char *filename, t_cub *cub);
-void	cub_filename_error(void *map);
+void	cub_filename_error(void *map, t_cub *cub);
 int		is_cub_file(char *filename);
 void	parse_textures_and_colors(t_cub *cub, char *content);
-void	parse_color(char *color_str, int *color_array);
+void	parse_color(char *color_str, int *color_array, t_cub *cub);
 void	create_map_copy(t_cub *cub);
-void	error_exit(char *msg);
+void	error_exit(t_cub *cub, char *msg);
 void	init_struct(t_cub *cub);
 int		player_movements(t_cub *cub);
 int		esc_keypress(t_cub *cub);
@@ -172,7 +172,7 @@ int		is_valid_char(char c);
 void	find_max_len(t_cub	*cub);
 void	level_all_lines(t_cub	*cub, char **map);
 void	realloc_lines(t_cub *cub, char **map);
-char	**map_only_copy(char **file, int start);
+char	**map_only_copy(char **file, int start, t_cub *cub);
 void	floodfill(t_cub *cub, int x, int y);
 int		get_map_height(t_cub *cub);
 int		ft_intstrlen(char *str);
@@ -238,7 +238,7 @@ void	init_struct3(t_cub *cub);
 int		check_caracs(t_cub *cub);
 void	set_color(t_cub *cub, int *color_array, char *line, int *cfg);
 void	set_texture(t_cub *cub, char **dest, char *line, int *cfg);
-char	*read_file_content(int fd);
-
+char	*read_file_content(int fd, t_cub *cub);
+int		rgb_to_int(int *rgb);
 
 #endif

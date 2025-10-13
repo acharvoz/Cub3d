@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 18:27:43 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/10/13 18:08:46 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/10/13 18:55:00 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,17 @@
 //start dans game_loop (minimap_utils)
 //tout le raycasting dans draw_fov
 //cub->map[i][j]
-//ICIFLOOR
+
+int	rgb_to_int(int *rgb)
+{
+	return ((rgb[0] << 16) | (rgb[1] << 8) | rgb[2]);
+}
+
 void	draw_ceiling_floor(t_cub *cub)
 {
 	int	x;
 	int	y;
+	int	color;
 
 	y = 0;
 	while (y < cub->window_height)
@@ -28,14 +34,16 @@ void	draw_ceiling_floor(t_cub *cub)
 		while (x < cub->window_width)
 		{
 			if (y < cub->window_height / 2)
-				put_pixel_to_image(cub, x, y, 0x0090ff);
+				color = rgb_to_int(cub->ceiling_color);
 			else
-				put_pixel_to_image(cub, x, y, 0x006600);
+				color = rgb_to_int(cub->floor_color);
+			put_pixel_to_image(cub, x, y, color);
 			x++;
 		}
 		y++;
 	}
-	mlx_put_image_to_window(cub->mlx_ptr, cub->win_ptr, cub->minimap_img, 0, 0);
+	mlx_put_image_to_window(cub->mlx_ptr, cub->win_ptr,
+		cub->minimap_img, 0, 0);
 }
 
 // Calcule la hauteur du mur a l'ecran et ses limites de rendu

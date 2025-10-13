@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 08:50:56 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/10/13 18:42:00 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/10/13 18:55:31 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,13 +39,13 @@ void	init_textures(t_cub *cub)
 
 	tmp = TEXT_SIZE;
 	cub->img_texture_north = mlx_xpm_file_to_image(cub->mlx_ptr,
-			"./textures/south.xpm", &tmp, &tmp);
+			cub->texture_north, &tmp, &tmp);
 	cub->img_texture_south = mlx_xpm_file_to_image(cub->mlx_ptr,
-			"./textures/north.xpm", &tmp, &tmp);
+			cub->texture_south, &tmp, &tmp);
 	cub->img_texture_west = mlx_xpm_file_to_image(cub->mlx_ptr,
-			"./textures/east.xpm", &tmp, &tmp);
+			cub->texture_west, &tmp, &tmp);
 	cub->img_texture_east = mlx_xpm_file_to_image(cub->mlx_ptr,
-			"./textures/west.xpm", &tmp, &tmp);
+			cub->texture_east, &tmp, &tmp);
 	if (!cub->img_texture_north || !cub->img_texture_south
 		|| !cub->img_texture_west || !cub->img_texture_east)
 	{
@@ -53,7 +53,6 @@ void	init_textures(t_cub *cub)
 		exit(1);
 	}
 }
-
 
 //derniere minute fix pour random caracs
 

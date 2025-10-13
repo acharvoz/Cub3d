@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 08:49:16 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/10/13 18:42:05 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/10/13 19:06:22 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,25 +17,25 @@
 int	check_all_elements(t_cub *cub)
 {
 	if (!cub->texture_north)
-		error_exit("Error :\nMissing a texture (NO)\n");
+		error_exit(cub, "Error :\nMissing a texture (NO)\n");
 	if (!cub->texture_south)
-		error_exit("Error :\nMissing a texture (SO)\n");
+		error_exit(cub, "Error :\nMissing a texture (SO)\n");
 	if (!cub->texture_west)
-		error_exit("Error :\nMissing a texture (WE)\n");
+		error_exit(cub, "Error :\nMissing a texture (WE)\n");
 	if (!cub->texture_east)
-		error_exit("Error :\nMissing a texture (EA)\n");
+		error_exit(cub, "Error :\nMissing a texture (EA)\n");
 	if (cub->floor_color[0] == -1 || cub->floor_color[1] == -1
 		|| cub->floor_color[2] == -1)
-		error_exit("Error :\nMissing a color (F)\n");
+		error_exit(cub, "Error :\nMissing a color (F)\n");
 	if (cub->ceiling_color[0] == -1 || cub->ceiling_color[1] == -1
 		|| cub->ceiling_color[2] == -1)
-		error_exit("Error :\nMissing a color (C)\n");
+		error_exit(cub, "Error :\nMissing a color (C)\n");
 	if (cub->floor_color[0] > 255 || cub->floor_color[1] > 255
 		|| cub->floor_color[2] > 255)
-		error_exit("Error :\nFloor color value not in scope (Floor)\n");
+		error_exit(cub, "Error :\nFloor color value not in scope (Floor)\n");
 	if (cub->ceiling_color[0] > 255 || cub->ceiling_color[1] > 255
 		|| cub->ceiling_color[2] > 255)
-		error_exit("Error :\nCeiling color value not in scope (Ceiling)\n");
+		error_exit(cub, "Error :\nCeiling color value not in scope (Ceiling)\n");
 	return (0);
 }
 
@@ -56,10 +56,15 @@ int	is_config_line(char *line)
 
 void	set_texture(t_cub *cub, char **dest, char *line, int *cfg)
 {
-	(void) cub;
+	(void)cub;
 	if (*dest)
-		error_exit("Error :\nDuplicate texture\n");
-	*dest = ft_strdup(line + 3);
+	{
+		free(ft_strtrim(line + 3, " \n"));
+		error_exit(cub, "Error :\nDuplicate texture\n");
+	}
+	*dest = ft_strtrim(line + 3, " \n");
+	if (!*dest)
+		error_exit(cub, "Error :\nMalloc failed\n");
 	(*cfg)++;
 }
 
@@ -67,8 +72,8 @@ void	set_color(t_cub *cub, int *color_array, char *line, int *cfg)
 {
 	(void) cub;
 	if (color_array[0] != -1)
-		error_exit("Error :\nDuplicate color\n");
-	parse_color(line + 2, color_array);
+		error_exit(cub, "Error :\nDuplicate color\n");
+	parse_color(line + 2, color_array, cub);
 	(*cfg)++;
 }
 

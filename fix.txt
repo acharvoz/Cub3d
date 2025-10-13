@@ -1,2 +1,1 @@
 rgb doit changer couleurs "icifloor"
-textures dans le .cub 'ici textures'

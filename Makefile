@@ -6,7 +6,7 @@
 #    By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/05/16 21:47:49 by acharvoz          #+#    #+#              #
-#    Updated: 2025/10/13 18:22:06 by acharvoz         ###   ########.fr        #
+#    Updated: 2025/10/13 18:59:00 by acharvoz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,7 +33,7 @@ SRCS =			main.c								\
 
 NAME = cub3D
 CC = cc
-CFLAGS = -Wall -Werror -Wextra #-fsanitize=address -g3
+CFLAGS = -Wall -Werror -Wextra -fsanitize=address -g3
 RM = rm -f
 
 LIBFT_DIR = ../libft/

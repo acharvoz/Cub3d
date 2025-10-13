@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 21:51:05 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/10/13 16:13:54 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/10/13 18:51:18 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,14 +21,14 @@ int	main(int argc, char **argv)
 	init_struct(&cub);
 	parsing_start(argc, argv, &cub);
 	if (init_mlx(&cub) != 0)
-		error_exit("MLX initialization failed\n");
+		error_exit(&cub, "MLX initialization failed\n");
 	init_textures(&cub);
 	if (!create_window(&cub))
-		error_exit("Window creation failed\n");
+		error_exit(&cub, "Window creation failed\n");
 	if (init_minimap(&cub) != 0)
-		error_exit("Minimap initialization failed\n");
+		error_exit(&cub, "Minimap initialization failed\n");
 	if (check_caracs(&cub) != 0)
-		error_exit("Invalid char in map\n");
+		error_exit(&cub, "Invalid char in map\n");
 	mlx_loop_hook(cub.mlx_ptr, game_loop, &cub);
 	mlx_hook(cub.win_ptr, 2, 1L << 0, key_press, &cub);
 	mlx_hook(cub.win_ptr, 3, 1L << 1, key_release, &cub);
