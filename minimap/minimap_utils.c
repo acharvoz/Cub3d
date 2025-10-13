@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/16 03:06:50 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/09/09 01:44:10 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/09/13 09:15:32 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,22 +36,21 @@ void	draw_square_player(t_cub *cub, int color)
 {
 	int	i;
 	int	j;
-	int	start_x;
-	int	start_y;
 	int	px;
 	int	py;
 
-	start_x = cub->player_x - PLAYER_SIZE_MINIMAP / 2;
-	start_y = cub->player_y - PLAYER_SIZE_MINIMAP / 2;
+	cub->start_x = cub->player_x - PLAYER_SIZE_MINIMAP / 2;
+	cub->start_y = cub->player_y - PLAYER_SIZE_MINIMAP / 2;
 	i = 0;
 	while (i < PLAYER_SIZE_MINIMAP)
 	{
 		j = 0;
 		while (j < PLAYER_SIZE_MINIMAP)
 		{
-			px = start_x + j;
-			py = start_y + i;
-			if (px >= 0 && px < cub->minimap_width && py >= 0 && py < cub->minimap_height)
+			px = cub->start_x + j;
+			py = cub->start_y + i;
+			if (px >= 0 && px < cub->minimap_width && py >= 0
+				&& py < cub->minimap_height)
 				put_pixel_to_image(cub, px, py, color);
 			j++;
 		}

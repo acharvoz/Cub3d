@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/23 01:17:23 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/09/13 03:05:10 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/10/13 16:16:41 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,53 @@ void	error_exit(char *msg)
 	exit(EXIT_FAILURE);
 }
 
+void	cleanup_resources(t_cub *cub)
+{
+	int	i;
+
+	if (cub->map_cpy)
+	{
+		i = 0;
+		while (i < cub->map_height && cub->map_cpy[i])
+		{
+			free(cub->map_cpy[i]);
+			i++;
+		}
+		free(cub->map_cpy);
+	}
+	if (cub->map)
+	{
+		i = 0;
+		while (i < cub->map_height && cub->map[i])
+		{
+			free(cub->map[i]);
+			i++;
+		}
+		free(cub->map);
+	}
+	if (cub->minimap_img)
+		mlx_destroy_image(cub->mlx_ptr, cub->minimap_img);
+}
+
 int	close_event(t_cub *cub)
 {
-	// free_textures(cub);
+	if (cub->texture_north)
+		free(cub->texture_north);
+	if (cub->texture_south)
+		free(cub->texture_south);
+	if (cub->texture_east)
+		free(cub->texture_east);
+	if (cub->texture_west)
+		free(cub->texture_west);
+	if (cub->img_texture_north)
+		mlx_destroy_image(cub->mlx_ptr, cub->img_texture_north);
+	if (cub->img_texture_south)
+		mlx_destroy_image(cub->mlx_ptr, cub->img_texture_south);
+	if (cub->img_texture_east)
+		mlx_destroy_image(cub->mlx_ptr, cub->img_texture_east);
+	if (cub->img_texture_west)
+		mlx_destroy_image(cub->mlx_ptr, cub->img_texture_west);
+	cleanup_resources(cub);
 	if (cub->win_ptr)
 		mlx_destroy_window(cub->mlx_ptr, cub->win_ptr);
 	if (cub->mlx_ptr)

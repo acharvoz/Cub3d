@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/07 01:43:25 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/09/05 02:18:35 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/10/13 17:39:42 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,8 @@ int	init_mlx(t_cub *cub)
 
 void	*create_window(t_cub *cub)
 {
-	cub->window_width = cub->map_width * TILE_SIZE;
-	cub->window_height = cub->map_height * TILE_SIZE;
+	cub->window_width = 1920;
+	cub->window_height = 1080;
 	cub->win_ptr = mlx_new_window(cub->mlx_ptr, cub->window_width,
 			cub->window_height, "Cub3d");
 	if (!cub->win_ptr)

@@ -6,24 +6,30 @@
 #    By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/05/16 21:47:49 by acharvoz          #+#    #+#              #
-#    Updated: 2025/09/13 03:05:21 by acharvoz         ###   ########.fr        #
+#    Updated: 2025/10/13 18:22:06 by acharvoz         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 SRCS =			main.c								\
 				utils.c								\
 				utils2.c							\
+				utils3.c							\
 				mlx_hooks.c							\
 				window_screen.c						\
 				parsing/cub_file.c					\
+				parsing/cub_file_utils.c			\
+				parsing/cub_file_utils2.c			\
 				parsing/parsing_map.c				\
+				parsing/parsing_map_utils.c			\
 				minimap/minimap.c					\
 				minimap/minimap_utils.c				\
 				game_loop.c							\
 				get_next_line/get_next_line.c		\
 				get_next_line/get_next_line_utils.c	\
 				raycasting.c						\
+				raycasting_utils.c					\
 				walls.c								\
+				walls_utils.c						\
 
 NAME = cub3D
 CC = cc

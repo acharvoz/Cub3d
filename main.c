@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 21:51:05 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/09/13 02:52:09 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/10/13 16:13:54 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,12 @@ int	main(int argc, char **argv)
 	if (init_mlx(&cub) != 0)
 		error_exit("MLX initialization failed\n");
 	init_textures(&cub);
-	init_one_texture(&cub);
 	if (!create_window(&cub))
 		error_exit("Window creation failed\n");
 	if (init_minimap(&cub) != 0)
 		error_exit("Minimap initialization failed\n");
+	if (check_caracs(&cub) != 0)
+		error_exit("Invalid char in map\n");
 	mlx_loop_hook(cub.mlx_ptr, game_loop, &cub);
 	mlx_hook(cub.win_ptr, 2, 1L << 0, key_press, &cub);
 	mlx_hook(cub.win_ptr, 3, 1L << 1, key_release, &cub);
@@ -62,8 +63,11 @@ void	init_struct(t_cub *cub)
 	cub->ray_dir_y = 0;
 	cub->map_x = 0;
 	cub->map_y = 0;
-	cub->delta_x = 0;
-	cub->delta_y = 0;
+	init_struct2(cub);
+}
+
+void	init_struct2(t_cub *cub)
+{
 	cub->side_x = 0;
 	cub->side_y = 0;
 	cub->step_x = 0;
@@ -88,11 +92,17 @@ void	init_struct(t_cub *cub)
 	cub->ceiling_color[2] = -1;
 	cub->map_start_index = 0;
 	cub->center_ray_dir_x = 0;
+	init_struct3(cub);
+}
+
+void	init_struct3(t_cub *cub)
+{
+	cub->delta_x = 0;
+	cub->delta_y = 0;
 	cub->center_ray_dir_y = 0;
 	cub->center_ray_angle = 0;
 	cub->center_point_x = 0;
 	cub->center_point_y = 0;
 	cub->player_angle = 0;
-	// init_textures(cub);
 	init_player(cub);
 }

@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 17:12:17 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/09/05 02:18:05 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/09/13 03:57:33 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@ int	esc_key(int keycode, t_cub *cub)
 		esc_keypress(cub);
 	return (0);
 }
-
 
 int	check_collision(t_cub *cub, double new_x, double new_y)
 {

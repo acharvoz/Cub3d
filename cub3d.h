@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 21:47:56 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/09/13 02:58:01 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/10/13 18:40:12 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,19 +42,22 @@
 # define ROTATE_LEFT		65361
 # define ROTATE_RIGHT		65363
 
-# define WINDOW_WIDTH 1280
-# define WINDOW_HEIGHT 720
+# define WINDOW_WIDTH 1920
+# define WINDOW_HEIGHT 1920
 # define TILE_SIZE 60		// Chaque case = 10x10 pixels
 # define PLAYER_SIZE_MINIMAP 45 // Taille du player dans la minimap
 
 # define PI 3.141592653589793
 
-# define D2MODE 0
+# define D2MODE 0 //2d ou 3d
 
 # define RAY_DEPTH 8
 
-# define FOV (PI / 2) // == 90 //1 PI = 180 2 PI = 360 max pi min aucun
-# define MOVE_SPEED 2
+# define FOV 1.5 //doit etre litteral (peut pas PI/2 donc 1.5 = PI/2)
+// == 90 //1 PI = 180 2 PI = 360 max pi min aucun
+
+# define MOVE_SPEED 5
+# define ROTATE_SPEED 0.05
 
 # define TEXT_SIZE 480 //texture size
 
@@ -77,7 +80,7 @@ typedef struct s_cub
 	int			hit_side;
 	double		ray_pos_x;
 	double		ray_pos_y;
-	
+
 	// Map
 	char		**map;
 	char		**map_cpy;
@@ -112,35 +115,40 @@ typedef struct s_cub
 	int			rotate_right;
 
 	//Informations fichier .cub
-	char	*texture_north;
-	char	*texture_south;
-	char	*texture_west;
-	char	*texture_east;
-	int		floor_color[3];
-	int		ceiling_color[3];
-	int		map_start_index;
+	char		*texture_north;
+	char		*texture_south;
+	char		*texture_west;
+	char		*texture_east;
+	int			floor_color[3];
+	int			ceiling_color[3];
+	int			map_start_index;
 
-	double	center_ray_dir_x;
-	double	center_ray_dir_y;
-	double	center_ray_angle;
+	double		center_ray_dir_x;
+	double		center_ray_dir_y;
+	double		center_ray_angle;
 
-	double center_point_x;		//centre du joueur
-	double center_point_y;
-	double	plane_x;			//vecteur du plan de la cam (FOV)
-	double	plane_y;
-	double	dir_x;				// vecteur directionnels du joueur
-	double	dir_y;
-	double	move_speed;
-	double	rot_speed;
+	double		center_point_x;		//centre du joueur
+	double		center_point_y;
+	double		plane_x;			//vecteur du plan de la cam (FOV)
+	double		plane_y;
+	double		dir_x;				// vecteur directionnels du joueur
+	double		dir_y;
+	double		move_speed;
+	double		rot_speed;
 
 	// Images MLX chargées (à ajouter dans votre structure)
-	void	*img_texture_north;
-	void	*img_texture_south; 
-	void	*img_texture_west;
-	void	*img_texture_east;
+	void		*img_texture_north;
+	void		*img_texture_south;
+	void		*img_texture_west;
+	void		*img_texture_east;
 
+	int			wall_start;
+	char		*pixel;
+	int			color;
+
+	int			start_x;
+	int			start_y;
 }				t_cub;
-
 
 //Parsing / init / utils
 int		init_mlx(t_cub *cub);
@@ -152,7 +160,7 @@ int		is_player(char c);
 char	**get_file(char *filename, t_cub *cub);
 void	cub_filename_error(void *map);
 int		is_cub_file(char *filename);
-void	parse_textures_and_colors(t_cub *cub);
+void	parse_textures_and_colors(t_cub *cub, char *content);
 void	parse_color(char *color_str, int *color_array);
 void	create_map_copy(t_cub *cub);
 void	error_exit(char *msg);
@@ -215,17 +223,22 @@ void	init_player(t_cub *cub);
 void	rotate(t_cub *cub, double rot);
 void	player_orientation(t_cub *cub);
 
-
-
-
 void	init_textures(t_cub *cub);
 void	draw_wall_column(t_cub *cub, int col);
-void	init_one_texture(t_cub *cub);
 int		get_texture_pixel(t_cub *cub, int tex_x, int tex_y);
 void	draw_wall_texture(t_cub *cub, int wall_end, int wall_start, int col);
+void	calculate_texture_params(t_cub *cub, int *tex_x, double *step,
+			double *tex_pos);
+void	*get_wall_texture(t_cub *cub);
 
+void	cleanup_resources(t_cub *cub);
+void	init_struct2(t_cub *cub);
+void	init_struct3(t_cub *cub);
 
-void	free_textures(t_cub *cub);
+int		check_caracs(t_cub *cub);
+void	set_color(t_cub *cub, int *color_array, char *line, int *cfg);
+void	set_texture(t_cub *cub, char **dest, char *line, int *cfg);
+char	*read_file_content(int fd);
 
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: acharvoz <acharvoz@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:23:25 by acharvoz          #+#    #+#             */
-/*   Updated: 2025/09/13 02:28:47 by acharvoz         ###   ########.fr       */
+/*   Updated: 2025/09/13 09:14:00 by acharvoz         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,38 +15,6 @@
 //x = ligne donc player_x y = colonne donc player_y
 //ray_x/y pour avancer sur le rayon puis converti en int(pour check les murs)
 //step = endroit ou on check sur le rayon
-
-//2PI = 360degres donc + ou - pour tourner 1 sens ou dans l'autre
-//modifier pour bouger les bordures du FOV
-
-void	init_player(t_cub *cub)
-{
-	cub->player_x = 3 * TILE_SIZE;
-	cub->player_y = 3 * TILE_SIZE;
-}
-
-void	rotate(t_cub *cub, double rot)
-{
-	double old_dir_x;
-	double old_plane_x;
-
-	old_dir_x = cub->dir_x;
-	old_plane_x = cub->plane_x;
-	cub->dir_x = cub->dir_x * cos(rot) - cub->dir_y * sin(rot);
-	cub->dir_y = old_dir_x * sin(rot) + cub->dir_y * cos(rot);
-	cub->plane_x = cub->plane_x * cos(rot) - cub->plane_y * sin(rot);
-	cub->plane_y = old_plane_x * sin(rot) + cub->plane_y * cos(rot);
-}
-
-void	rotate_left(t_cub *cub)
-{
-	rotate(cub, -0.05);
-}
-
-void	rotate_right(t_cub *cub)
-{
-	rotate(cub, 0.05);
-}
 
 void	ray_maths(t_cub *cub)
 {
@@ -134,9 +102,9 @@ void	calculate_distance(t_cub *cub)
 		cub->wall_distance = (cub->map_y * TILE_SIZE - cub->ray_pos_y
 				+ (1 - cub->step_y) * TILE_SIZE / 2) / cub->ray_dir_y;
 	cub->wall_distance = fabs(cub->wall_distance);
-	// printf("DIST (pixels) = %f\n", cub->wall_distance);
 	if (cub->wall_distance < 0)
 		cub->wall_distance = 0;
+	get_wall_texture(cub);
 }
 
 //trouver ici l'endroit de contact pour draw textures
@@ -150,7 +118,6 @@ void	draw_dda_ray(t_cub *cub)
 	current_x = cub->ray_pos_x;
 	current_y = cub->ray_pos_y;
 	distance = 0;
-	
 	while (distance < cub->wall_distance)
 	{
 		if (distance == cub->wall_distance / 2)
@@ -164,47 +131,5 @@ void	draw_dda_ray(t_cub *cub)
 			printf("erreur raycasting\n");
 			exit(0);
 		}
-	}
-}
-
-//affiche le fov et appel en fonction du mode
-
-void	show_fov(t_cub *cub, double ray_angle, int col)
-{
-	cub->ray_angle = ray_angle;
-	cub->ray_dir_x = sin(cub->ray_angle);
-	cub->ray_dir_y = cos(cub->ray_angle);
-	ray_maths(cub);
-	if (D2MODE)
-		draw_dda_ray(cub); // affichage en 2D
-	else
-		draw_wall_column(cub, col); // affichage en 3D
-}
-
-//calcul le rayon et la largeur de mon "cone de fov"
-
-void	draw_fov(t_cub *cub)
-{
-	int i;
-	double camera_x;
-	double ray_dir_x;
-	double ray_dir_y;
-	
-	i = 0;
-	while (i < cub->window_width)
-	{
-		camera_x = 2 * i / (double)cub->window_width - 1;
-		ray_dir_x = cub->dir_x + cub->plane_x * camera_x;
-		ray_dir_y = cub->dir_y + cub->plane_y * camera_x;
-		cub->ray_pos_x = cub->player_x;
-		cub->ray_pos_y = cub->player_y;
-		cub->ray_dir_x = ray_dir_x;
-		cub->ray_dir_y = ray_dir_y;
-		ray_maths(cub);
-		if (D2MODE)
-			draw_dda_ray(cub);
-		else
-			draw_wall_column(cub, i);
-		i++;
 	}
 }
